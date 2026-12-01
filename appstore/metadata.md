@@ -24,6 +24,7 @@ App Store'da Azərbaycan dili yok: ana dil **Turkish**; ayrıca **English (U.S.)
 | Product ID | `az.elnurtts.yearly` (kodla aynı olmalı) |
 | Duration | 1 Year |
 | Price | 9,99 USD |
+| Free Trial | Yok (introductory offer eklenmeyecek) |
 | Display Name (TR) | ElnurTTS Yıllık |
 | Description (TR) | Tüm sesler, hatırlatmasız |
 | Display Name (EN) | ElnurTTS Yearly |
@@ -48,7 +49,7 @@ ElnurTTS, Azerbaycanca, Türkçe ve Rusça konuşan 11 doğal sesi iPhone'unuza 
 • Sayılar, emojiler ve noktalama Azerbaycanca kurallara göre okunur
 • Tamamen çevrimdışı: tüm konuşma cihazınızda üretilir, hiçbir veri gönderilmez
 
-Abonelik: ElnurTTS Yıllık (1 yıl), otomatik yenilenir. Abonelik olmadan sesler çalışır, ancak birkaç saniyede bir kısa bir abonelik hatırlatması okunur. Ödeme, satın alma onaylandığında Apple hesabınızdan alınır. Abonelik, dönem bitiminden en az 24 saat önce iptal edilmezse otomatik yenilenir. Aboneliği App Store hesap ayarlarından yönetebilir ve iptal edebilirsiniz.
+Abonelik: ElnurTTS Yıllık (1 yıl), otomatik yenilenir. Abonelik olmadan sesler çalışır, ancak 30 saniyede bir kısa bir abonelik hatırlatması okunur. Ödeme, satın alma onaylandığında Apple hesabınızdan alınır. Abonelik, dönem bitiminden en az 24 saat önce iptal edilmezse otomatik yenilenir. Aboneliği App Store hesap ayarlarından yönetebilir ve iptal edebilirsiniz.
 
 Kullanım Koşulları: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Gizlilik Politikası: https://github.com/hackerazeri773/qara_qalos/blob/main/PRIVACY.md
@@ -71,7 +72,7 @@ ElnurTTS adds 11 natural Azerbaijani, Turkish and Russian voices to your iPhone 
 • Per-language volume and speech rate
 • Fully offline: all speech is generated on your device, nothing is sent anywhere
 
-Subscription: ElnurTTS Yearly (1 year), auto-renewing. Without a subscription the voices still work, but a short subscription reminder is spoken every few seconds. Payment is charged to your Apple Account at confirmation of purchase. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel it in your App Store account settings.
+Subscription: ElnurTTS Yearly (1 year), auto-renewing. Without a subscription the voices still work, but a short subscription reminder is spoken every 30 seconds. Payment is charged to your Apple Account at confirmation of purchase. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel it in your App Store account settings.
 
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://github.com/hackerazeri773/qara_qalos/blob/main/PRIVACY.md
@@ -94,7 +95,7 @@ ElnurTTS добавляет в iPhone 11 естественных азербай
 • Громкость и скорость речи для каждого языка
 • Полностью офлайн: речь создаётся на устройстве, никакие данные не передаются
 
-Подписка: ElnurTTS на год (1 год), продлевается автоматически. Без подписки голоса работают, но каждые несколько секунд звучит короткое напоминание о подписке. Оплата списывается с вашей учётной записи Apple при подтверждении покупки. Подписка продлевается автоматически, если её не отменить не позднее чем за 24 часа до конца текущего периода. Управлять подпиской можно в настройках учётной записи App Store.
+Подписка: ElnurTTS на год (1 год), продлевается автоматически. Без подписки голоса работают, но каждые 30 секунд звучит короткое напоминание о подписке. Оплата списывается с вашей учётной записи Apple при подтверждении покупки. Подписка продлевается автоматически, если её не отменить не позднее чем за 24 часа до конца текущего периода. Управлять подпиской можно в настройках учётной записи App Store.
 
 Условия использования: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Политика конфиденциальности: https://github.com/hackerazeri773/qara_qalos/blob/main/PRIVACY.md
@@ -112,6 +113,6 @@ How to test:
 2. Settings → Accessibility → VoiceOver → Speech → Voice → Türkçe (Azerbaycan) → choose "Gulnar" (or Türkçe → "Ahmet", Русский → "Dimitry"). iOS has no Azerbaijani UI language, so Azerbaijani voices are registered under the tr-AZ locale.
 3. Turn on VoiceOver: the screen is read with the selected ElnurTTS voice.
 
-Subscription: the yearly auto-renewable subscription (az.elnurtts.yearly) is offered on the main screen of the app, with Restore Purchases, Terms of Use and Privacy Policy links. Without a subscription the voices keep working (blind users must never lose speech) but a short reminder is spoken every few seconds; with an active subscription there are no reminders.
+Subscription: the yearly auto-renewable subscription (az.elnurtts.yearly) is offered on the main screen of the app, with Restore Purchases, Terms of Use and Privacy Policy links. Without a subscription the voices keep working (blind users must never lose speech) but a short reminder is spoken every 30 seconds; with an active subscription there are no reminders.
 
 The app collects no data and works fully offline. The speech engine is the open-source RHVoice (GPL); the complete source code is public at https://github.com/hackerazeri773/qara_qalos.

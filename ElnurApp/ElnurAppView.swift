@@ -293,13 +293,6 @@ struct ElnurAboutView: View {
                 Text(L("vo.footer")).font(.subheadline)
             }
             Section {
-                NavigationLink {
-                    LicensesView()
-                } label: {
-                    Label(L("licenses.title"), systemImage: "doc.text")
-                }
-            }
-            Section {
                 Label {
                     Text(L("about.offline"))
                 } icon: {

@@ -52,7 +52,7 @@
 
 "sub.header" = "Abunəlik";
 "sub.title" = "ElnurTTS illik abunəliyi";
-"sub.desc" = "Bütün ElnurTTS səsləri VoiceOver-də və digər ekran oxuyucularında məhdudiyyətsiz. Abunəlik olmadan səslər işləyir, amma bir neçə saniyədən bir abunəlik xatırlatması oxuyur.";
+"sub.desc" = "Bütün ElnurTTS səsləri VoiceOver-də və digər ekran oxuyucularında məhdudiyyətsiz. Abunəlik olmadan səslər işləyir, amma hər 30 saniyədən bir abunəlik xatırlatması oxuyur.";
 "sub.buy" = "Abunə ol — %@ / il";
 "sub.autorenew" = "Abunəlik hər il avtomatik yenilənir. Yenilənmə tarixindən ən azı 24 saat əvvəl App Store hesab ayarlarından ləğv edə bilərsiniz.";
 "sub.restore" = "Satınalmaları bərpa et";
@@ -68,6 +68,3 @@
 "sub.restored" = "Abunəlik bərpa olundu.";
 "sub.notFound" = "Aktiv abunəlik tapılmadı.";
 "sub.error" = "Xəta: %@";
-"licenses.title" = "Lisenziyalar";
-"licenses.intro" = "ElnurTTS açıq mənbəli komponentlərdən istifadə edir və GNU GPL 3 lisenziyası ilə yayılır. Tətbiqin tam mənbə kodu GitHub-da açıqdır.";
-"licenses.source" = "Mənbə kodu (GitHub)";

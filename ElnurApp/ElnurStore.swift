@@ -104,7 +104,6 @@ final class ElnurStore: ObservableObject {
 enum ElnurLinks {
     static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
     static let privacy = URL(string: "https://github.com/hackerazeri773/qara_qalos/blob/main/PRIVACY.md")!
-    static let source = URL(string: "https://github.com/hackerazeri773/qara_qalos")!
 }
 
 /// Ana ekranin en ustundeki abonelik bolumu.
@@ -171,37 +170,5 @@ struct SubscriptionSection: View {
                                                           set: { if !$0 { store.message = nil } })) {
             Button("OK", role: .cancel) {}
         }
-    }
-}
-
-/// Lisanslar: RHVoice izni ve acik kaynak bilesenleri. Kaynak kod GitHub'da acik.
-struct LicensesView: View {
-    private let items: [(String, String)] = [
-        ("RHVoice", "© Olga Yakovleva. GNU LGPL 2.1+ / GPL 3. App Store dağıtımı üçün müəllifin əlavə icazəsi (GPLv3 §7) ilə."),
-        ("MAGE / pHTS", "© 2011 University of Mons (Numediart), Acapela Group. GNU GPL 3."),
-        ("HTS Engine", "© Nagoya Institute of Technology. BSD 3-Clause."),
-        ("Sonic", "© 2010 Bill Cox. Apache 2.0."),
-        ("RapidXml", "© Marcin Kalicinski. Boost Software License 1.0 / MIT."),
-        ("UTF8-CPP", "© Nemanja Trifunovic. Boost Software License 1.0."),
-    ]
-
-    var body: some View {
-        List {
-            Section {
-                Text(L("licenses.intro")).font(.subheadline)
-                Link(L("licenses.source"), destination: ElnurLinks.source)
-            }
-            Section {
-                ForEach(items, id: \.0) { item in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(item.0).font(.headline)
-                        Text(item.1).font(.subheadline).foregroundStyle(.secondary)
-                    }
-                    .accessibilityElement(children: .combine)
-                }
-            }
-        }
-        .navigationTitle(L("licenses.title"))
-        .navigationBarTitleDisplayMode(.inline)
     }
 }

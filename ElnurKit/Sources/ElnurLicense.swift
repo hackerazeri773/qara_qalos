@@ -5,7 +5,7 @@ import Foundation
 /// Kurallar (gorme engelli kullanici telefonunu kullanamaz hale gelmesin diye ses ASLA susmaz):
 /// - Abonelik aktif: normal konusur. Otomatik yenileme kapaliysa, bitime 24 saat kala
 ///   arada bir "abonelik yarin bitiyor" hatirlatmasi okunur.
-/// - Abonelik yok ya da bitti: normal konusur, ama birkac saniyede bir kisa hatirlatma okur.
+/// - Abonelik yok ya da bitti: normal konusur, ama 30 saniyede bir kisa hatirlatma okur.
 /// - Telefon yeniden baslatilip kilit ilk kez acilmadan once dosya okunamaz: normal konusur.
 ///
 /// Eklenti bu dosyaya hic YAZMAZ (kilit ekraninda dosya yazmak eklentiyi susturuyordu).
@@ -121,7 +121,7 @@ public enum ElnurLicense {
 /// Eklentide hatirlatmanin ne siklikla okunacagina karar verir (yalnizca bellekte).
 public final class ElnurReminderGate {
     /// Abonelik yokken iki hatirlatma arasindaki en kisa sure.
-    public static let inactiveInterval: TimeInterval = 10
+    public static let inactiveInterval: TimeInterval = 30
     /// "Yarin bitiyor" hatirlatmasi arasindaki en kisa sure.
     public static let endsSoonInterval: TimeInterval = 6 * 3600
 
