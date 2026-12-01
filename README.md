@@ -8,7 +8,6 @@ VoiceOver ve Konuşan İçerik 12 sesi kullanabilir:
 | Azerbaycan dili | Elnur, Gulnar, Banu, Babek |
 | Türkçe | Ahmet, Fahrettin, Emel, Faruk, Filiz Kompakt |
 | Rusça | Svetlana, Dimitry |
-| İngilizce | Jenny |
 
 ## Yapı
 

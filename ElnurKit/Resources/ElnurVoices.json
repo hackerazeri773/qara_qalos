@@ -88,14 +88,6 @@
       "language": "ru-RU",
       "gender": "male",
       "quality": "std"
-    },
-    {
-      "id": "az.elnurtts.jenny",
-      "name": "Jenny",
-      "displayName": "Jenny",
-      "language": "en-US",
-      "gender": "female",
-      "quality": "std"
     }
   ]
 }

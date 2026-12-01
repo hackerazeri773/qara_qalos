@@ -122,7 +122,7 @@ public final class ElnurEngine {
     }
 
     /// Android surumuyle ayni ses profili: ana ses + otomatik dil gecisi acik olan DIGER dillerin
-    /// varsayilan sesleri ("Gulnar+Dimitry+Jenny"). RHVoice her harfi profilde onu taniyan ILK
+    /// varsayilan sesleri ("Gulnar+Dimitry"). RHVoice her harfi profilde onu taniyan ILK
     /// sese verir: Latin harfler ana seste kalir, Kiril harfli bolumleri Rusca ses okur.
     func voiceProfile(for voice: ElnurVoiceInfo) -> String {
         let mainLang = String(voice.language.prefix(2))
