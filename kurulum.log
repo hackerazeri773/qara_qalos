@@ -1,0 +1,27 @@
+dd/Build/Products/Debug-iphonesimulator/ElnurTTS.app/Frameworks:
+ElnurKit.framework
+libXCTestBundleInject.dylib
+libXCTestSwiftSupport.dylib
+Testing.framework
+XCTAutomationSupport.framework
+XCTest.framework
+XCTestCore.framework
+XCTestSupport.framework
+XCUIAutomation.framework
+XCUnit.framework
+
+dd/Build/Products/Debug-iphonesimulator/ElnurTTS.app/PlugIns:
+ElnurExtension.appex
+ElnurTests.xctest
+az.elnurtts.app: 7215
+     az.elnurtts.app.synthesizer(6.15.5)
+	            Path = /Users/runner/Library/Developer/CoreSimulator/Devices/1A85B48F-CECD-47A0-955A-506ACA3DE106/data/Containers/Bundle/Application/3468AC50-33AE-4F52-AAA0-DF0643F279A6/ElnurTTS.app/PlugIns/ElnurExtension.appex
+	            UUID = 0C415CC1-CC95-498F-9020-941BAF2A0816
+	       Timestamp = 2026-12-01 10:09:30 +0000
+	             SDK = com.apple.AudioUnit
+	   Parent Bundle = /Users/runner/Library/Developer/CoreSimulator/Devices/1A85B48F-CECD-47A0-955A-506ACA3DE106/data/Containers/Bundle/Application/3468AC50-33AE-4F52-AAA0-DF0643F279A6/ElnurTTS.app
+	    Display Name = ElnurTTS Synthesizer
+	      Short Name = ElnurTTS Synthesizer
+	     Parent Name = ElnurTTS
+
+ (1 plug-in)
