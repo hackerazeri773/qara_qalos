@@ -14,6 +14,8 @@ struct ElnurAppView: View {
     @State private var tryVoiceID = ""
     @State private var errorText = ""
     @StateObject private var player = SamplePlayer()
+    @StateObject private var store = ElnurStore()
+    @Environment(\.scenePhase) private var scenePhase
 
     private var languages: [String] {
         let device = String((Locale.preferredLanguages.first ?? "en").prefix(2))
@@ -61,6 +63,8 @@ struct ElnurAppView: View {
                         }
                     }
 
+                    SubscriptionSection(store: store).id("sub")
+
                     ForEach(languages, id: \.self) { lang in
                         languageSection(lang)
                     }
@@ -77,6 +81,10 @@ struct ElnurAppView: View {
                 }
                 .listStyle(.insetGrouped)
                 .navigationTitle(config.appName)
+                .task { await store.load() }
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .active { Task { await store.refresh() } }
+                }
                 .onAppear {
                     start()
                     if let target = UserDefaults.standard.string(forKey: "demoScroll") {
@@ -283,6 +291,13 @@ struct ElnurAboutView: View {
             }
             Section(L("about.missing.title")) {
                 Text(L("vo.footer")).font(.subheadline)
+            }
+            Section {
+                NavigationLink {
+                    LicensesView()
+                } label: {
+                    Label(L("licenses.title"), systemImage: "doc.text")
+                }
             }
             Section {
                 Label {

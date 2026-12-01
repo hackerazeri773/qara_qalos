@@ -49,3 +49,25 @@
 "about.lang.title" = "Dil ayarları";
 "about.lang.text" = "Hər dilin varsayılan səsi başqa bir səs həmin dildə mətnə rast gələndə istifadə olunur. Məsələn, Gulnar rus mətninə çatanda Rus dilinin varsayılan səsinə keçir. “Dili müəyyənləşdir” söndürülsə, bu dilə keçid olmur. Səs ucalığı və sürəti VoiceOver ayarlarının üzərinə əlavə olunur.";
 "about.missing.title" = "Səslər görünmürsə";
+
+"sub.header" = "Abunəlik";
+"sub.title" = "ElnurTTS illik abunəliyi";
+"sub.desc" = "Bütün ElnurTTS səsləri VoiceOver-də və digər ekran oxuyucularında məhdudiyyətsiz. Abunəlik olmadan səslər işləyir, amma bir neçə saniyədən bir abunəlik xatırlatması oxuyur.";
+"sub.buy" = "Abunə ol — %@ / il";
+"sub.autorenew" = "Abunəlik hər il avtomatik yenilənir. Yenilənmə tarixindən ən azı 24 saat əvvəl App Store hesab ayarlarından ləğv edə bilərsiniz.";
+"sub.restore" = "Satınalmaları bərpa et";
+"sub.retry" = "Yenidən yoxla";
+"sub.terms" = "İstifadə şərtləri";
+"sub.privacy" = "Məxfilik siyasəti";
+"sub.active" = "Abunəlik aktivdir";
+"sub.renews" = "Yenilənmə tarixi";
+"sub.ends" = "Bitmə tarixi";
+"sub.endsSoon" = "Avtomatik yeniləmə söndürülüb: abunəliyiniz sabah bitir.";
+"sub.manage" = "Abunəliyi idarə et";
+"sub.pending" = "Satınalma təsdiq gözləyir.";
+"sub.restored" = "Abunəlik bərpa olundu.";
+"sub.notFound" = "Aktiv abunəlik tapılmadı.";
+"sub.error" = "Xəta: %@";
+"licenses.title" = "Lisenziyalar";
+"licenses.intro" = "ElnurTTS açıq mənbəli komponentlərdən istifadə edir və GNU GPL 3 lisenziyası ilə yayılır. Tətbiqin tam mənbə kodu GitHub-da açıqdır.";
+"licenses.source" = "Mənbə kodu (GitHub)";

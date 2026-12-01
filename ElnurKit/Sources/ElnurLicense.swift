@@ -1,0 +1,147 @@
+import Foundation
+
+/// Abonelik durumu: uygulama (StoreKit) yazar, VoiceOver ses eklentisi okur.
+///
+/// Kurallar (gorme engelli kullanici telefonunu kullanamaz hale gelmesin diye ses ASLA susmaz):
+/// - Abonelik aktif: normal konusur. Otomatik yenileme kapaliysa, bitime 24 saat kala
+///   arada bir "abonelik yarin bitiyor" hatirlatmasi okunur.
+/// - Abonelik yok ya da bitti: normal konusur, ama birkac saniyede bir kisa hatirlatma okur.
+/// - Telefon yeniden baslatilip kilit ilk kez acilmadan once dosya okunamaz: normal konusur.
+///
+/// Eklenti bu dosyaya hic YAZMAZ (kilit ekraninda dosya yazmak eklentiyi susturuyordu).
+public enum ElnurLicense {
+    public static let productID = "az.elnurtts.yearly"
+
+    public struct Info: Codable, Equatable {
+        public var active: Bool
+        public var expires: Date?
+        public var willRenew: Bool
+        public var checked: Date
+
+        public init(active: Bool, expires: Date?, willRenew: Bool, checked: Date = Date()) {
+            self.active = active
+            self.expires = expires
+            self.willRenew = willRenew
+            self.checked = checked
+        }
+    }
+
+    public enum Stored: Equatable {
+        /// Kilit henuz acilmadi (dosya korumali): abonelik bilinemiyor.
+        case locked
+        /// Uygulama hic acilmadi / abonelik bilgisi yok.
+        case missing
+        case info(Info)
+    }
+
+    public enum Status: Equatable {
+        case ok
+        /// Otomatik yenileme kapali ve abonelik 24 saat icinde bitiyor.
+        case endsSoon
+        /// Abonelik yok ya da bitti.
+        case inactive
+    }
+
+    /// Otomatik yenilenen abonelik, uygulama acilmadan once de yenilenmis olabilir:
+    /// bitis tarihinden sonra bu kadar sure daha "aktif" sayilir (eklenti StoreKit'ten de dogrular).
+    static let renewGrace: TimeInterval = 30 * 24 * 3600
+    static let endsSoonWindow: TimeInterval = 24 * 3600
+
+    static var fileURL: URL? {
+        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: ElnurSettings.groupID)?
+            .appendingPathComponent("license.json")
+    }
+
+    /// Yalnizca uygulama cagirir.
+    public static func save(_ info: Info) {
+        guard let url = fileURL, let data = try? JSONEncoder().encode(info) else { return }
+        try? data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+    }
+
+    public static func read() -> Stored {
+        guard let url = fileURL else { return .missing }
+        do {
+            let data = try Data(contentsOf: url)
+            guard let info = try? JSONDecoder().decode(Info.self, from: data) else { return .missing }
+            return .info(info)
+        } catch {
+            let ns = error as NSError
+            if ns.domain == NSCocoaErrorDomain && ns.code == NSFileReadNoSuchFileError { return .missing }
+            if let posix = ns.userInfo[NSUnderlyingErrorKey] as? NSError,
+               posix.domain == NSPOSIXErrorDomain && posix.code == Int(ENOENT) { return .missing }
+            // Izin hatasi vb.: kilit henuz acilmadi. Bu durumda ses asla kisitlanmaz.
+            return .locked
+        }
+    }
+
+    public static func status(_ stored: Stored, now: Date = Date()) -> Status {
+        switch stored {
+        case .locked:
+            return .ok
+        case .missing:
+            return .inactive
+        case .info(let info):
+            return status(info, now: now)
+        }
+    }
+
+    public static func status(_ info: Info, now: Date = Date()) -> Status {
+        guard info.active else { return .inactive }
+        guard let expires = info.expires else { return .ok }
+        if now < expires {
+            if !info.willRenew && expires.timeIntervalSince(now) <= endsSoonWindow { return .endsSoon }
+            return .ok
+        }
+        if info.willRenew && now < expires.addingTimeInterval(renewGrace) { return .ok }
+        return .inactive
+    }
+
+    /// Hatirlatma metni, sesin kendi dilinde.
+    public static func reminder(_ status: Status, language: String) -> String? {
+        let l = String(language.prefix(2))
+        switch status {
+        case .ok:
+            return nil
+        case .inactive:
+            switch l {
+            case "tr": return "ElnurTTS aboneliği etkin değil."
+            case "ru": return "Подписка ElnurTTS не активна."
+            default: return "ElnurTTS abunəliyi aktiv deyil."
+            }
+        case .endsSoon:
+            switch l {
+            case "tr": return "ElnurTTS aboneliğiniz yarın bitiyor."
+            case "ru": return "Подписка ElnurTTS заканчивается завтра."
+            default: return "ElnurTTS abunəliyiniz sabah bitir."
+            }
+        }
+    }
+}
+
+/// Eklentide hatirlatmanin ne siklikla okunacagina karar verir (yalnizca bellekte).
+public final class ElnurReminderGate {
+    /// Abonelik yokken iki hatirlatma arasindaki en kisa sure.
+    public static let inactiveInterval: TimeInterval = 10
+    /// "Yarin bitiyor" hatirlatmasi arasindaki en kisa sure.
+    public static let endsSoonInterval: TimeInterval = 6 * 3600
+
+    private let lock = NSLock()
+    private var last: [ElnurLicense.Status: Date] = [:]
+
+    public init() {}
+
+    /// Bu istekte hatirlatma okunmali mi? Okunmaliysa zamani kaydeder.
+    public func shouldRemind(_ status: ElnurLicense.Status, now: Date = Date()) -> Bool {
+        let interval: TimeInterval
+        switch status {
+        case .ok: return false
+        case .inactive: interval = Self.inactiveInterval
+        case .endsSoon: interval = Self.endsSoonInterval
+        }
+        lock.lock()
+        defer { lock.unlock() }
+        if let t = last[status], now.timeIntervalSince(t) < interval { return false }
+        last[status] = now
+        return true
+    }
+}

@@ -1,4 +1,5 @@
 import AVFoundation
+import StoreKit
 import os
 import ElnurKit
 
@@ -13,6 +14,8 @@ public final class ElnurAudioUnit: AVSpeechSynthesisProviderAudioUnit {
 
     private let stream = SampleStream()
     private let workQueue = DispatchQueue(label: "az.elnurtts.synthesis", qos: .userInitiated)
+    private let license = LicenseMonitor()
+    private let reminderGate = ElnurReminderGate()
 
     @objc
     override init(componentDescription: AudioComponentDescription,
@@ -74,10 +77,21 @@ public final class ElnurAudioUnit: AVSpeechSynthesisProviderAudioUnit {
         Self.log.info("SSML rate=\(request.rawRate ?? "-", privacy: .public) pitch=\(request.rawPitch ?? "-", privacy: .public) volume=\(request.rawVolume ?? "-", privacy: .public) -> x\(rate, privacy: .public)")
 
         let stream = self.stream
+        let license = self.license
+        let reminderGate = self.reminderGate
         workQueue.async {
             do {
                 let engine = try ElnurEngine.shared()
                 let language = (try? engine.voice(id: voiceID).language) ?? "az-AZ"
+                // Abonelik yoksa/bitiyorsa once kisa hatirlatma (ses hicbir zaman susmaz).
+                let status = license.status()
+                if reminderGate.shouldRemind(status), let reminder = ElnurLicense.reminder(status, language: language) {
+                    guard stream.isCurrent(token) else { return }
+                    _ = try engine.synthesize(text: reminder, voiceID: voiceID,
+                                              rate: rate, pitch: pitch, volume: volume,
+                                              onChunk: { c in stream.append(c, token: token) },
+                                              shouldContinue: { stream.isCurrent(token) })
+                }
                 let chunks: [SpeechChunk] = SpeechPlanner.plan(request, language: language, engineCharacterMode: true,
                                          engineSilentSymbols: ElnurEngine.characterModeSilentSymbols)
                 for chunk in chunks {
@@ -122,6 +136,49 @@ public final class ElnurAudioUnit: AVSpeechSynthesisProviderAudioUnit {
             actionFlags.pointee = done ? .offlineUnitRenderAction_Complete : .offlineUnitRenderAction_Render
             return noErr
         }
+    }
+}
+
+/// Abonelik durumunu eklentide okur. Uygulamanin yazdigi dosya esastir; dosya "aktif degil"
+/// diyorsa StoreKit'ten de bakilir (abonelik uygulama acilmadan yenilenmis olabilir).
+/// StoreKit yalnizca durumu IYILESTIREBILIR: hata/bos sonuc odeme yapan kullaniciyi kisitlamaz.
+final class LicenseMonitor {
+    private let lock = NSLock()
+    private var cached: ElnurLicense.Stored?
+    private var cachedAt: Date?
+    private var storeExpires: Date?
+    private var storeCheckedAt: Date?
+
+    func status(now: Date = Date()) -> ElnurLicense.Status {
+        lock.lock()
+        if cached == nil || cachedAt.map({ now.timeIntervalSince($0) > 30 }) ?? true {
+            cached = ElnurLicense.read()
+            cachedAt = now
+        }
+        let stored = cached ?? .missing
+        var result = ElnurLicense.status(stored, now: now)
+        if result == .inactive, let e = storeExpires, now < e { result = .ok }
+        let needsCheck = result == .inactive && stored != .locked &&
+            (storeCheckedAt.map { now.timeIntervalSince($0) > 300 } ?? true)
+        if needsCheck { storeCheckedAt = now }
+        lock.unlock()
+        if needsCheck {
+            Task.detached(priority: .utility) { [weak self] in await self?.checkStore() }
+        }
+        return result
+    }
+
+    private func checkStore() async {
+        var latest: Date?
+        for await result in Transaction.currentEntitlements {
+            guard case .verified(let t) = result, t.productID == ElnurLicense.productID,
+                  t.revocationDate == nil, let e = t.expirationDate, e > Date() else { continue }
+            latest = max(latest ?? e, e)
+        }
+        guard let latest else { return }
+        lock.lock()
+        storeExpires = latest
+        lock.unlock()
     }
 }
 
