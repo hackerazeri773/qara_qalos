@@ -14,7 +14,8 @@ struct ElnurAppView: View {
     @State private var tryVoiceID = ""
     @State private var errorText = ""
     @StateObject private var player = SamplePlayer()
-    @StateObject private var activation = ActivationModel()
+    @StateObject private var store = ElnurStore()
+    @Environment(\.scenePhase) private var scenePhase
 
     private var languages: [String] {
         let device = String((Locale.preferredLanguages.first ?? "en").prefix(2))
@@ -62,7 +63,7 @@ struct ElnurAppView: View {
                         }
                     }
 
-                    ActivationSection(model: activation).id("act")
+                    SubscriptionSection(store: store).id("sub")
 
                     ForEach(languages, id: \.self) { lang in
                         languageSection(lang)
@@ -80,7 +81,10 @@ struct ElnurAppView: View {
                 }
                 .listStyle(.insetGrouped)
                 .navigationTitle(config.appName)
-                .onOpenURL { url in activation.activate(url.absoluteString) }
+                .task { await store.load() }
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .active { Task { await store.refresh() } }
+                }
                 .onAppear {
                     start()
                     if let target = UserDefaults.standard.string(forKey: "demoScroll") {

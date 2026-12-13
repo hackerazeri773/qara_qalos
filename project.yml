@@ -81,13 +81,7 @@ targets:
     platform: iOS
     sources:
       - path: ElnurApp
-        excludes: ["*.entitlements", "Info.plist"]
-    info:
-      path: ElnurApp/Info.plist
-      properties:
-        CFBundleURLTypes:
-          - CFBundleURLName: az.elnurtts.activation
-            CFBundleURLSchemes: [elnurtts]
+        excludes: ["*.entitlements"]
     entitlements:
       path: ElnurApp/ElnurTTS.entitlements
       properties:

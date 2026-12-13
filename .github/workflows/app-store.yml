@@ -58,13 +58,6 @@ jobs:
           path: spm
           key: spm-${{ hashFiles('project.yml') }}
 
-      - name: Etkinlestirme acik anahtarini kontrol et
-        run: |
-          if ! awk '/publicKeys: \[String\] = \[/,/^    \]/' ElnurKit/Sources/ElnurLicense.swift | grep -q '"B'; then
-            echo "::error::ElnurLicense.publicKeys bos: kod ureticideki acik anahtar uygulamaya eklenmedi."
-            exit 1
-          fi
-
       - name: Arsivle ve imzala
         run: |
           set -o pipefail
