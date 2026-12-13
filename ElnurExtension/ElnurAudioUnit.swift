@@ -1,5 +1,4 @@
 import AVFoundation
-import StoreKit
 import os
 import ElnurKit
 
@@ -83,7 +82,7 @@ public final class ElnurAudioUnit: AVSpeechSynthesisProviderAudioUnit {
             do {
                 let engine = try ElnurEngine.shared()
                 let language = (try? engine.voice(id: voiceID).language) ?? "az-AZ"
-                // Abonelik yoksa/bitiyorsa once kisa hatirlatma (ses hicbir zaman susmaz).
+                // Etkinlestirilmemisse once kisa hatirlatma (ses hicbir zaman susmaz).
                 let status = license.status()
                 if reminderGate.shouldRemind(status), let reminder = ElnurLicense.reminder(status, language: language) {
                     guard stream.isCurrent(token) else { return }
@@ -139,46 +138,21 @@ public final class ElnurAudioUnit: AVSpeechSynthesisProviderAudioUnit {
     }
 }
 
-/// Abonelik durumunu eklentide okur. Uygulamanin yazdigi dosya esastir; dosya "aktif degil"
-/// diyorsa StoreKit'ten de bakilir (abonelik uygulama acilmadan yenilenmis olabilir).
-/// StoreKit yalnizca durumu IYILESTIREBILIR: hata/bos sonuc odeme yapan kullaniciyi kisitlamaz.
+/// Etkinlestirme durumunu eklentide okur (uygulamanin yazdigi dosya; 30 sn bellekte tutulur).
+/// Eklenti hicbir zaman yazmaz.
 final class LicenseMonitor {
     private let lock = NSLock()
     private var cached: ElnurLicense.Stored?
     private var cachedAt: Date?
-    private var storeExpires: Date?
-    private var storeCheckedAt: Date?
 
     func status(now: Date = Date()) -> ElnurLicense.Status {
         lock.lock()
+        defer { lock.unlock() }
         if cached == nil || cachedAt.map({ now.timeIntervalSince($0) > 30 }) ?? true {
             cached = ElnurLicense.read()
             cachedAt = now
         }
-        let stored = cached ?? .missing
-        var result = ElnurLicense.status(stored, now: now)
-        if result == .inactive, let e = storeExpires, now < e { result = .ok }
-        let needsCheck = result == .inactive && stored != .locked &&
-            (storeCheckedAt.map { now.timeIntervalSince($0) > 300 } ?? true)
-        if needsCheck { storeCheckedAt = now }
-        lock.unlock()
-        if needsCheck {
-            Task.detached(priority: .utility) { [weak self] in await self?.checkStore() }
-        }
-        return result
-    }
-
-    private func checkStore() async {
-        var latest: Date?
-        for await result in Transaction.currentEntitlements {
-            guard case .verified(let t) = result, t.productID == ElnurLicense.productID,
-                  t.revocationDate == nil, let e = t.expirationDate, e > Date() else { continue }
-            latest = max(latest ?? e, e)
-        }
-        guard let latest else { return }
-        lock.lock()
-        storeExpires = latest
-        lock.unlock()
+        return ElnurLicense.status(cached ?? .missing, now: now)
     }
 }
 

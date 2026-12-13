@@ -13,24 +13,13 @@ App Store'da Azərbaycan dili yok: ana dil **Turkish**; ayrıca **English (U.S.)
 | Privacy Policy URL | https://github.com/hackerazeri773/qara_qalos/blob/main/PRIVACY.md |
 | Support URL | https://github.com/hackerazeri773/qara_qalos/issues |
 | App Privacy | "Data Not Collected" |
-| Price | Free (abonelik uygulama içinde) |
+| Price | Free |
 
-## Abonelik
+## Fiyat ve dağıtım
 
-| Alan | Değer |
-|---|---|
-| Subscription Group | ElnurTTS |
-| Reference Name | ElnurTTS Yearly |
-| Product ID | `az.elnurtts.yearly` (kodla aynı olmalı) |
-| Duration | 1 Year |
-| Price | 9,99 USD |
-| Free Trial | Yok (introductory offer eklenmeyecek) |
-| Display Name (TR) | ElnurTTS Yıllık |
-| Description (TR) | Tüm sesler, hatırlatmasız |
-| Display Name (EN) | ElnurTTS Yearly |
-| Description (EN) | All voices, no reminders |
-| Display Name (RU) | ElnurTTS на год |
-| Description (RU) | Все голоса без напоминаний |
+Uygulama **ücretsiz**; uygulama içi satın alma ve abonelik **yok**. Etkinleştirme kodlarını görme engelliler topluluğu üyelerine ücretsiz verir (tools/kod-uretici.html).
+
+App Store Connect → Pricing and Availability: Price = **Free (0 USD)**. "In-App Purchases" bölümüne hiçbir şey eklenmez.
 
 ## Turkish
 
@@ -49,9 +38,8 @@ ElnurTTS, Azerbaycanca, Türkçe ve Rusça konuşan 11 doğal sesi iPhone'unuza 
 • Sayılar, emojiler ve noktalama Azerbaycanca kurallara göre okunur
 • Tamamen çevrimdışı: tüm konuşma cihazınızda üretilir, hiçbir veri gönderilmez
 
-Abonelik: ElnurTTS Yıllık (1 yıl), otomatik yenilenir. Abonelik olmadan sesler çalışır, ancak 30 saniyede bir kısa bir abonelik hatırlatması okunur. Ödeme, satın alma onaylandığında Apple hesabınızdan alınır. Abonelik, dönem bitiminden en az 24 saat önce iptal edilmezse otomatik yenilenir. Aboneliği App Store hesap ayarlarından yönetebilir ve iptal edebilirsiniz.
+ElnurTTS ücretsizdir ve görme engelli kullanıcılar içindir. Uygulamayı etkinleştirmek için uygulamada görünen cihaz kodunu görme engelliler topluluğuna gönderin; topluluk size ücretsiz bir etkinleştirme kodu verir. Etkinleştirilmemiş uygulamada sesler çalışır, ancak 30 saniyede bir kısa bir hatırlatma okunur.
 
-Kullanım Koşulları: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Gizlilik Politikası: https://github.com/hackerazeri773/qara_qalos/blob/main/PRIVACY.md
 
 ElnurTTS, açık kaynaklı RHVoice konuşma motoru üzerine kuruludur (GNU GPL). Kaynak kod: https://github.com/hackerazeri773/qara_qalos
@@ -72,9 +60,8 @@ ElnurTTS adds 11 natural Azerbaijani, Turkish and Russian voices to your iPhone 
 • Per-language volume and speech rate
 • Fully offline: all speech is generated on your device, nothing is sent anywhere
 
-Subscription: ElnurTTS Yearly (1 year), auto-renewing. Without a subscription the voices still work, but a short subscription reminder is spoken every 30 seconds. Payment is charged to your Apple Account at confirmation of purchase. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel it in your App Store account settings.
+ElnurTTS is free and made for blind and visually impaired users. To activate it, send the device code shown in the app to the community of the blind; they give you a free activation code. Without activation the voices still work, but a short reminder is spoken every 30 seconds.
 
-Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://github.com/hackerazeri773/qara_qalos/blob/main/PRIVACY.md
 
 ElnurTTS is built on the open-source RHVoice speech engine (GNU GPL). Source code: https://github.com/hackerazeri773/qara_qalos
@@ -95,9 +82,8 @@ ElnurTTS добавляет в iPhone 11 естественных азербай
 • Громкость и скорость речи для каждого языка
 • Полностью офлайн: речь создаётся на устройстве, никакие данные не передаются
 
-Подписка: ElnurTTS на год (1 год), продлевается автоматически. Без подписки голоса работают, но каждые 30 секунд звучит короткое напоминание о подписке. Оплата списывается с вашей учётной записи Apple при подтверждении покупки. Подписка продлевается автоматически, если её не отменить не позднее чем за 24 часа до конца текущего периода. Управлять подпиской можно в настройках учётной записи App Store.
+ElnurTTS бесплатен и создан для незрячих и слабовидящих пользователей. Чтобы активировать приложение, отправьте код устройства, показанный в приложении, сообществу незрячих — вам бесплатно выдадут код активации. Без активации голоса работают, но каждые 30 секунд звучит короткое напоминание.
 
-Условия использования: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Политика конфиденциальности: https://github.com/hackerazeri773/qara_qalos/blob/main/PRIVACY.md
 
 ElnurTTS основан на открытом речевом движке RHVoice (GNU GPL). Исходный код: https://github.com/hackerazeri773/qara_qalos
@@ -109,10 +95,15 @@ ElnurTTS основан на открытом речевом движке RHVoic
 ElnurTTS is a speech synthesis provider (AVSpeechSynthesisProviderAudioUnit extension). It adds Azerbaijani, Turkish and Russian voices that the system uses for VoiceOver and Spoken Content.
 
 How to test:
-1. Open ElnurTTS once (this registers the voices). The main screen lets you play a sample for every voice without any subscription.
+1. Open ElnurTTS once (this registers the voices). The main screen lets you play a sample for every voice; this works without activation.
 2. Settings → Accessibility → VoiceOver → Speech → Voice → Türkçe (Azerbaycan) → choose "Gulnar" (or Türkçe → "Ahmet", Русский → "Dimitry"). iOS has no Azerbaijani UI language, so Azerbaijani voices are registered under the tr-AZ locale.
 3. Turn on VoiceOver: the screen is read with the selected ElnurTTS voice.
 
-Subscription: the yearly auto-renewable subscription (az.elnurtts.yearly) is offered on the main screen of the app, with Restore Purchases, Terms of Use and Privacy Policy links. Without a subscription the voices keep working (blind users must never lose speech) but a short reminder is spoken every 30 seconds; with an active subscription there are no reminders.
+Activation: the app is free and has no purchases of any kind. It is made for blind and visually impaired people; a non-profit community of the blind gives its members a free activation code bound to their device (the app shows a device code, the community signs an activation code for it offline). Nothing is sold inside or outside the app. Without activation the voices keep working (blind users must never lose speech), but a short reminder is spoken every 30 seconds.
+
+Review activation code (valid on any device until <TARİH>):
+<KOD BURAYA>
+
+To use it: copy the code, open ElnurTTS, and tap "Paste" (Yapıştır) in the "Aktivləşdirmə" section, or paste it into the text field and tap "Aktivləşdir".
 
 The app collects no data and works fully offline. The speech engine is the open-source RHVoice (GPL); the complete source code is public at https://github.com/hackerazeri773/qara_qalos.
