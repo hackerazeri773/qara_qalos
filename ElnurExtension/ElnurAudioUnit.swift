@@ -83,17 +83,19 @@ public final class ElnurAudioUnit: AVSpeechSynthesisProviderAudioUnit {
             do {
                 let engine = try ElnurEngine.shared()
                 let language = (try? engine.voice(id: voiceID).language) ?? "az-AZ"
-                // Abonelik yoksa/bitiyorsa once kisa hatirlatma (ses hicbir zaman susmaz).
+                // Abonelik yoksa: 30 sn normal, 30 sn yalnizca hatirlatma. Bitiyorsa: once kisa uyari.
                 let status = license.status()
-                if reminderGate.shouldRemind(status), let reminder = ElnurLicense.reminder(status, language: language) {
+                let action = reminderGate.action(status)
+                if action != .none, let reminder = ElnurLicense.reminder(status, language: language) {
                     guard stream.isCurrent(token) else { return }
                     _ = try engine.synthesize(text: reminder, voiceID: voiceID,
                                               rate: rate, pitch: pitch, volume: volume,
                                               onChunk: { c in stream.append(c, token: token) },
                                               shouldContinue: { stream.isCurrent(token) })
                 }
-                let chunks: [SpeechChunk] = SpeechPlanner.plan(request, language: language, engineCharacterMode: true,
-                                         engineSilentSymbols: ElnurEngine.characterModeSilentSymbols)
+                let chunks: [SpeechChunk] = action == .replace ? [] :
+                    SpeechPlanner.plan(request, language: language, engineCharacterMode: true,
+                                       engineSilentSymbols: ElnurEngine.characterModeSilentSymbols)
                 for chunk in chunks {
                     let pieces = chunk.useCharacterMode ? [chunk.text] : TextSplitter.sentences(chunk.text)
                     for piece in pieces {

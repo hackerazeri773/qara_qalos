@@ -110,6 +110,7 @@ enum ElnurLinks {
 struct SubscriptionSection: View {
     @ObservedObject var store: ElnurStore
     @State private var manage = false
+    @State private var redeem = false
 
     var body: some View {
         Section {
@@ -153,6 +154,8 @@ struct SubscriptionSection: View {
                 } else {
                     ProgressView()
                 }
+                Button(L("sub.redeem")) { redeem = true }
+                    .disabled(store.busy)
                 Button(L("sub.restore")) { Task { await store.restore() } }
                     .disabled(store.busy)
             }
@@ -166,6 +169,9 @@ struct SubscriptionSection: View {
             Text(L("sub.header"))
         }
         .manageSubscriptionsSheet(isPresented: $manage)
+        .offerCodeRedemption(isPresented: $redeem) { _ in
+            Task { await store.refresh() }
+        }
         .alert(store.message ?? "", isPresented: Binding(get: { store.message != nil },
                                                           set: { if !$0 { store.message = nil } })) {
             Button("OK", role: .cancel) {}

@@ -104,9 +104,9 @@ public enum ElnurLicense {
             return nil
         case .inactive:
             switch l {
-            case "tr": return "ElnurTTS aboneliği etkin değil."
-            case "ru": return "Подписка ElnurTTS не активна."
-            default: return "ElnurTTS abunəliyi aktiv deyil."
+            case "tr": return "ElnurTTS aboneliği etkin değil. Abone olmak için başka bir sese geçin ve ElnurTTS uygulamasını açın."
+            case "ru": return "Подписка ElnurTTS не активна. Чтобы оформить подписку, переключитесь на другой голос и откройте приложение ElnurTTS."
+            default: return "ElnurTTS abunəliyi aktiv deyil. Abunə olmaq üçün başqa səsə keçin və ElnurTTS tətbiqini açın."
             }
         case .endsSoon:
             switch l {
@@ -118,30 +118,52 @@ public enum ElnurLicense {
     }
 }
 
-/// Eklentide hatirlatmanin ne siklikla okunacagina karar verir (yalnizca bellekte).
+/// Eklentide hatirlatmanin ne zaman okunacagina karar verir (yalnizca bellekte).
+///
+/// Abonelik yokken 60 saniyelik bir dongu isler: ilk 30 saniye ses normal konusur, sonraki
+/// 30 saniye boyunca her istekte metin yerine yalnizca hatirlatma okunur. Ses hicbir zaman
+/// tamamen susmaz; kullanici normal bolumde baska bir sese gecip aboneligi satin alabilir.
 public final class ElnurReminderGate {
-    /// Abonelik yokken iki hatirlatma arasindaki en kisa sure.
-    public static let inactiveInterval: TimeInterval = 30
+    public enum Action: Equatable {
+        /// Normal oku.
+        case none
+        /// Once hatirlatma, sonra metin ("abonelik yarin bitiyor").
+        case prefix
+        /// Metin yerine yalnizca hatirlatma.
+        case replace
+    }
+
+    /// Abonelik yokken normal konusma suresi.
+    public static let normalWindow: TimeInterval = 30
+    /// Abonelik yokken yalnizca hatirlatma okunan sure.
+    public static let reminderWindow: TimeInterval = 30
     /// "Yarin bitiyor" hatirlatmasi arasindaki en kisa sure.
     public static let endsSoonInterval: TimeInterval = 6 * 3600
 
     private let lock = NSLock()
-    private var last: [ElnurLicense.Status: Date] = [:]
+    private var cycleStart: Date?
+    private var lastEndsSoon: Date?
 
     public init() {}
 
-    /// Bu istekte hatirlatma okunmali mi? Okunmaliysa zamani kaydeder.
-    public func shouldRemind(_ status: ElnurLicense.Status, now: Date = Date()) -> Bool {
-        let interval: TimeInterval
-        switch status {
-        case .ok: return false
-        case .inactive: interval = Self.inactiveInterval
-        case .endsSoon: interval = Self.endsSoonInterval
-        }
+    public func action(_ status: ElnurLicense.Status, now: Date = Date()) -> Action {
         lock.lock()
         defer { lock.unlock() }
-        if let t = last[status], now.timeIntervalSince(t) < interval { return false }
-        last[status] = now
-        return true
+        switch status {
+        case .ok:
+            cycleStart = nil
+            return .none
+        case .endsSoon:
+            cycleStart = nil
+            if let t = lastEndsSoon, now.timeIntervalSince(t) < Self.endsSoonInterval { return .none }
+            lastEndsSoon = now
+            return .prefix
+        case .inactive:
+            let start = cycleStart ?? now
+            cycleStart = start
+            let period = Self.normalWindow + Self.reminderWindow
+            let phase = max(0, now.timeIntervalSince(start)).truncatingRemainder(dividingBy: period)
+            return phase < Self.normalWindow ? .none : .replace
+        }
     }
 }

@@ -23,18 +23,23 @@ final class LicenseTests: XCTestCase {
 
     func testReminderGate() {
         let gate = ElnurReminderGate()
-        XCTAssertFalse(gate.shouldRemind(.ok, now: now))
-        XCTAssertTrue(gate.shouldRemind(.inactive, now: now))
-        XCTAssertFalse(gate.shouldRemind(.inactive, now: now + 20))
-        XCTAssertTrue(gate.shouldRemind(.inactive, now: now + 31))
-        XCTAssertTrue(gate.shouldRemind(.endsSoon, now: now))
-        XCTAssertFalse(gate.shouldRemind(.endsSoon, now: now + hour))
-        XCTAssertTrue(gate.shouldRemind(.endsSoon, now: now + 7 * hour))
+        XCTAssertEqual(gate.action(.ok, now: now), .none)
+        // Abonelik yok: 30 sn normal, 30 sn yalnizca hatirlatma, sonra yine normal.
+        XCTAssertEqual(gate.action(.inactive, now: now), .none)
+        XCTAssertEqual(gate.action(.inactive, now: now + 29), .none)
+        XCTAssertEqual(gate.action(.inactive, now: now + 31), .replace)
+        XCTAssertEqual(gate.action(.inactive, now: now + 59), .replace)
+        XCTAssertEqual(gate.action(.inactive, now: now + 61), .none)
+        XCTAssertEqual(gate.action(.inactive, now: now + 95), .replace)
+        // Abonelik bitiyor: 6 saatte bir once uyari.
+        XCTAssertEqual(gate.action(.endsSoon, now: now), .prefix)
+        XCTAssertEqual(gate.action(.endsSoon, now: now + hour), .none)
+        XCTAssertEqual(gate.action(.endsSoon, now: now + 7 * hour), .prefix)
     }
 
     func testReminderText() {
-        XCTAssertEqual(ElnurLicense.reminder(.inactive, language: "az-AZ"), "ElnurTTS abunəliyi aktiv deyil.")
-        XCTAssertEqual(ElnurLicense.reminder(.inactive, language: "tr-TR"), "ElnurTTS aboneliği etkin değil.")
+        XCTAssertEqual(ElnurLicense.reminder(.inactive, language: "az-AZ"), "ElnurTTS abunəliyi aktiv deyil. Abunə olmaq üçün başqa səsə keçin və ElnurTTS tətbiqini açın.")
+        XCTAssertEqual(ElnurLicense.reminder(.inactive, language: "tr-TR"), "ElnurTTS aboneliği etkin değil. Abone olmak için başka bir sese geçin ve ElnurTTS uygulamasını açın.")
         XCTAssertNil(ElnurLicense.reminder(.ok, language: "ru-RU"))
     }
 }
