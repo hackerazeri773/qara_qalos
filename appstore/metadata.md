@@ -23,7 +23,7 @@ App Store'da Azərbaycan dili yok: ana dil **Turkish**; ayrıca **English (U.S.)
 | Reference Name | ElnurTTS Yearly |
 | Product ID | `az.elnurtts.yearly` (kodla aynı olmalı) |
 | Duration | 1 Year |
-| Price | 9,99 USD |
+| Price | 14,99 USD (yıllık) |
 | Free Trial | Yok (introductory offer eklenmeyecek) |
 | Display Name (TR) | ElnurTTS Yıllık |
 | Description (TR) | Tüm sesler, hatırlatmasız |
