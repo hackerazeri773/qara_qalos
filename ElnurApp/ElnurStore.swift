@@ -149,6 +149,20 @@ struct SubscriptionSection: View {
                     .listRowInsets(EdgeInsets())
                     .disabled(store.busy)
                     Text(L("sub.autorenew")).font(.footnote).foregroundStyle(.secondary)
+                } else if let demo = UserDefaults.standard.string(forKey: "demoPrice") {
+                    // Yalnizca App Store ekran goruntuleri icin (simulatorde urun yuklenemez).
+                    Button {} label: {
+                        HStack {
+                            Spacer()
+                            Text(String(format: L("sub.buy"), demo)).font(.headline)
+                            Spacer()
+                        }
+                        .padding(.vertical, 6)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
+                    Text(L("sub.autorenew")).font(.footnote).foregroundStyle(.secondary)
                 } else if store.loadFailed {
                     Button(L("sub.retry")) { Task { await store.load() } }
                 } else {

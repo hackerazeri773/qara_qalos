@@ -116,6 +116,40 @@ jobs:
           done
           ls out/ekran
 
+      - name: App Store ekran goruntuleri (iPhone 6.9")
+        if: always()
+        run: |
+          PM=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys, re
+          d = json.load(sys.stdin)['devices']
+          c = []
+          for runtime, devs in d.items():
+              m = re.search(r'iOS-(\d+)-(\d+)', runtime)
+              if not m: continue
+              for x in devs:
+                  if re.search(r'iPhone 1[6-9] Pro Max', x['name']):
+                      c.append(((int(m.group(1)), int(m.group(2))), x['name'], x['udid']))
+          c.sort()
+          print(c[-1][2] if c else ''); print(c[-1] if c else 'yok', file=sys.stderr)
+          ")
+          [ -z "$PM" ] && { echo "Pro Max simulatoru yok"; exit 0; }
+          xcrun simctl boot "$PM" || true
+          xcrun simctl bootstatus "$PM" -b
+          xcrun simctl install "$PM" "$(ls -d dd/Build/Products/Debug-iphonesimulator/ElnurTTS.app)"
+          xcrun simctl status_bar "$PM" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+          mkdir -p out/appstore
+          for P in top lang_az lang_ru try; do
+            xcrun simctl terminate "$PM" az.elnurtts.app || true
+            xcrun simctl launch "$PM" az.elnurtts.app -demoScroll "$P" -demoPrice "14,99 \$" >/dev/null
+            sleep 8
+            xcrun simctl io "$PM" screenshot "out/appstore/$P.png" || true
+          done
+          python3 -c "
+          import struct,glob
+          for f in sorted(glob.glob('out/appstore/*.png')):
+              b=open(f,'rb').read(24); print(f, struct.unpack('>II', b[16:24]))
+          "
+
       - name: Test ciktilarini ozetle
         if: always()
         run: |
@@ -153,6 +187,7 @@ jobs:
           R=$(mktemp -d)
           cp out/*.wav out/rapor.txt out/model_indirme.log out/kurulum.log "$R"/ 2>/dev/null || true
           if ls out/ekran/*.png >/dev/null 2>&1; then mkdir -p "$R/ekran" && cp out/ekran/*.png "$R/ekran/"; fi
+          if ls out/appstore/*.png >/dev/null 2>&1; then mkdir -p "$R/appstore" && cp out/appstore/*.png "$R/appstore/"; fi
           if [ -d out/metin ]; then mkdir -p "$R/metin" && cp out/metin/* "$R/metin/"; fi
           if [ -f out/xcodebuild.log ]; then
             grep -nE "error:|warning: .*Elnur|failed|FAILED|MOTOR |HIZ |SENTEZ |SISTEM |Test Case|Test Suite|XCTAssert|fatal" out/xcodebuild.log | head -400 > "$R/onemli_satirlar.txt" || true

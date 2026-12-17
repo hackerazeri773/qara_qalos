@@ -66,7 +66,7 @@ struct ElnurAppView: View {
                     SubscriptionSection(store: store).id("sub")
 
                     ForEach(languages, id: \.self) { lang in
-                        languageSection(lang)
+                        languageSection(lang).id("lang_" + lang)
                     }
 
                     tryItSection.id("try")
