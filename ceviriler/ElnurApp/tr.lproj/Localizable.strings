@@ -1,4 +1,4 @@
-"about.credits.elnurtts" = "ElnurTTS, açık kaynaklı RHVoice konuşma motoru üzerine kuruludur ve hız için Sonic kullanır.";
+"about.credits.elnurtts" = "ElnurTTS konuşma motoru.";
 "about.credits.esvoice" = "ESVoice sinirsel ses modelleri kullanır: telaffuz için eSpeak NG, modelleri çalıştırmak için ONNX Runtime, hız için Sonic.";
 "about.credits.title" = "Açık kaynak bileşenler";
 "about.offline" = "Tüm konuşma iPhone'unuzda üretilir. Okuduğunuz hiçbir şey hiçbir yere gönderilmez.";

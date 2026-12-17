@@ -1,5 +1,5 @@
 // swift-tools-version: 5.9
-// ElnurTTS motoru (RHVoice tabanli, GPL). Android surumuyle (Android.mk) ayni
+// ElnurTTS motoru (GPL). Android surumuyle (Android.mk) ayni
 // derleme ayarlari; ek olarak yuksek konusma hizlari icin Sonic acik.
 import PackageDescription
 

@@ -1,4 +1,4 @@
-"about.credits.elnurtts" = "ElnurTTS основан на открытом речевом движке RHVoice и использует Sonic для управления скоростью.";
+"about.credits.elnurtts" = "Речевой движок ElnurTTS.";
 "about.credits.esvoice" = "ESVoice использует нейросетевые голосовые модели: eSpeak NG для произношения, ONNX Runtime для запуска моделей и Sonic для скорости.";
 "about.credits.title" = "Компоненты с открытым кодом";
 "about.offline" = "Вся речь создаётся на вашем iPhone. Ничего из прочитанного никуда не отправляется.";

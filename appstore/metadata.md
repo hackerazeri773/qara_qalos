@@ -54,9 +54,9 @@ Abonelik: ElnurTTS Yıllık (1 yıl), otomatik yenilenir. Abonelik olmadan sesle
 Kullanım Koşulları: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Gizlilik Politikası: https://github.com/hackerazeri773/qara_qalos/blob/main/PRIVACY.md
 
-ElnurTTS, açık kaynaklı RHVoice konuşma motoru üzerine kuruludur (GNU GPL). Kaynak kod: https://github.com/hackerazeri773/qara_qalos
+Açık kaynak lisansları ve kaynak kod: https://github.com/hackerazeri773/qara_qalos
 
-**Keywords (100):** voiceover,ekran okuyucu,azerbaycanca,azərbaycan,türkçe,ses,tts,konuşma,erişilebilirlik,rhvoice
+**Keywords (100):** voiceover,ekran okuyucu,azerbaycanca,azərbaycan,türkçe,ses,tts,konuşma,erişilebilirlik
 
 ## English (U.S.)
 
@@ -77,9 +77,9 @@ Subscription: ElnurTTS Yearly (1 year), auto-renewing. Without a subscription th
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://github.com/hackerazeri773/qara_qalos/blob/main/PRIVACY.md
 
-ElnurTTS is built on the open-source RHVoice speech engine (GNU GPL). Source code: https://github.com/hackerazeri773/qara_qalos
+Open-source licenses and source code: https://github.com/hackerazeri773/qara_qalos
 
-**Keywords:** voiceover,screen reader,azerbaijani,turkish,russian,voice,tts,speech,accessibility,rhvoice
+**Keywords:** voiceover,screen reader,azerbaijani,turkish,russian,voice,tts,speech,accessibility
 
 ## Russian
 
@@ -100,9 +100,9 @@ ElnurTTS добавляет в iPhone 11 естественных азербай
 Условия использования: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Политика конфиденциальности: https://github.com/hackerazeri773/qara_qalos/blob/main/PRIVACY.md
 
-ElnurTTS основан на открытом речевом движке RHVoice (GNU GPL). Исходный код: https://github.com/hackerazeri773/qara_qalos
+Лицензии открытого ПО и исходный код: https://github.com/hackerazeri773/qara_qalos
 
-**Keywords:** voiceover,экранный диктор,азербайджанский,турецкий,голос,tts,синтез речи,доступность,rhvoice
+**Keywords:** voiceover,экранный диктор,азербайджанский,турецкий,голос,tts,синтез речи,доступность
 
 ## App Review notes (English)
 
@@ -115,4 +115,4 @@ How to test:
 
 Subscription: the yearly auto-renewable subscription (az.elnurtts.yearly) is offered on the main screen of the app, with Restore Purchases, Terms of Use and Privacy Policy links. Without a subscription the voices keep working (blind users must never lose speech) but they alternate: 30 seconds of normal speech, then 30 seconds in which only a subscription reminder is spoken (it tells the user to switch to another voice and open ElnurTTS to subscribe). With an active subscription there are no reminders. Subscribers can also redeem offer codes in the app ("Kodu istifadə et").
 
-The app collects no data and works fully offline. The speech engine is the open-source RHVoice (GPL); the complete source code is public at https://github.com/hackerazeri773/qara_qalos.
+The app collects no data and works fully offline. The speech engine contains open-source (GPL) components; the complete source code is public at https://github.com/hackerazeri773/qara_qalos.

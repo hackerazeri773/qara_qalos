@@ -2,7 +2,7 @@ import Foundation
 
 /// VoiceOver'in SSML ile gonderdigi hiz/perde/ses degerlerini motor carpanlarina cevirir.
 ///
-/// Gercek iPhone olcumleri (RHVoiceUkraine, Ekim 2026 surumu): iOS VoiceOver hizi
+/// Gercek iPhone olcumleri (Ekim 2026): iOS VoiceOver hizi
 /// prosody rate="N%" olarak gonderir; %100 = normal hiz. Rotor varsayilan hizdayken
 /// hiz hic gonderilmez. Bu yuzden yuzde dogrudan carpana cevrilir (%90 -> 0.9x).
 /// (Onceki surumdeki "%10-100 = 0.25x-4x" egrisi eski bir belgeye dayaniyordu ve
@@ -22,7 +22,7 @@ public enum VoiceOverMapping {
     public static let maxPitch = 2.0
 
     /// VoiceOver perdeyi goreli yuzde olarak gonderir (pitch="-10%" -> 0.9). Perde motorun
-    /// kendi perde ayariyla uygulanir (RHVoice: relative_pitch; ESVoice: modelin pitch_add girisi);
+    /// kendi perde ayariyla uygulanir (ElnurTTS: relative_pitch; ESVoice: modelin pitch_add girisi);
     /// sesi bozmaz (olculdu: f0 0.7x/1.4x, surtunmeli seslerde degisiklik yok).
     public static func pitchMultiplier(for request: SpeechRequestText) -> Double {
         guard request.rawPitch != nil else { return 1 }

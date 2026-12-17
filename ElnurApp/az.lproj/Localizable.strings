@@ -1,4 +1,4 @@
-"about.credits.elnurtts" = "ElnurTTS açıq mənbəli RHVoice nitq mühərriki əsasında qurulub, sürət üçün Sonic istifadə edir.";
+"about.credits.elnurtts" = "ElnurTTS nitq mühərriki.";
 "about.credits.esvoice" = "ESVoice neyron səs modellərindən istifadə edir: tələffüz üçün eSpeak NG, modelləri işlətmək üçün ONNX Runtime, sürət üçün Sonic.";
 "about.credits.title" = "Açıq mənbəli komponentlər";
 "about.offline" = "Bütün nitq iPhone-unuzda yaradılır. Oxuduğunuz heç nə heç yerə göndərilmir.";

@@ -1,6 +1,6 @@
 # ElnurTTS: iPhone için VoiceOver sesleri
 
-ElnurTTS (RHVoice tabanlı) motorunu iOS'ta **sistem sesi** olarak çalıştırır.
+ElnurTTS motorunu iOS'ta **sistem sesi** olarak çalıştırır.
 VoiceOver ve Konuşan İçerik 12 sesi kullanabilir:
 
 | Dil | Sesler |

@@ -1,4 +1,4 @@
-"about.credits.elnurtts" = "ElnurTTS is built on the open-source RHVoice speech engine and uses Sonic for speed control.";
+"about.credits.elnurtts" = "ElnurTTS speech engine.";
 "about.credits.esvoice" = "ESVoice uses neural voice models with eSpeak NG for pronunciation, ONNX Runtime to run the models and Sonic for speed control.";
 "about.credits.title" = "Open-source components";
 "about.offline" = "All speech is generated on your iPhone. Nothing you read is sent anywhere.";

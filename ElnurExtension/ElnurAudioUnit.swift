@@ -26,7 +26,7 @@ public final class ElnurAudioUnit: AVSpeechSynthesisProviderAudioUnit {
         try super.init(componentDescription: componentDescription, options: options)
         stream.configure(sampleRate: format.sampleRate)
         _outputBusses = AUAudioUnitBusArray(audioUnit: self, busType: .output, busses: [outputBus])
-        // Motoru hemen arka planda isit (Ukraynaca RHVoice gibi): eklenti yeniden baslatildiginda
+        // Motoru hemen arka planda isit: eklenti yeniden baslatildiginda
         // ilk okumanin gecikmesi kisalir.
         workQueue.async { _ = try? ElnurEngine.shared().warmUp() }
     }
