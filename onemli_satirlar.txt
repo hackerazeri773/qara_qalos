@@ -1,0 +1,60 @@
+2118:Test Suite 'All tests' started at 2026-12-17 20:10:55.845.
+2119:Test Suite 'ElnurTests.xctest' started at 2026-12-17 20:10:55.847.
+2120:Test Suite 'ElnurTests' started at 2026-12-17 20:10:55.847.
+2121:Test Case '-[ElnurTests.ElnurTests test1_EngineSeesAllVoices]' started.
+2122:MOTOR SESLERI: ["Ahmet", "Babek", "Banu", "Dimitry", "Elnur", "Emel", "Fahrettin", "Faruk", "Filiz_kompak", "Gulnar", "Svetlana"]
+2123:Test Case '-[ElnurTests.ElnurTests test1_EngineSeesAllVoices]' passed (0.096 seconds).
+2124:Test Case '-[ElnurTests.ElnurTests test2_SynthesizeAllVoices]' started.
+2125:SENTEZ Elnur | 5.48 sn ses (ref 5.50) | rms 0.0955 (ref 0.0954) | 0.53 sn islem
+2126:SENTEZ Gulnar | 6.50 sn ses (ref 6.50) | rms 0.0940 (ref 0.0940) | 0.62 sn islem
+2127:SENTEZ Banu | 5.46 sn ses (ref 5.46) | rms 0.0913 (ref 0.0913) | 0.64 sn islem
+2128:SENTEZ Babek | 5.18 sn ses (ref 5.18) | rms 0.0998 (ref 0.0998) | 0.59 sn islem
+2129:SENTEZ Ahmet | 5.41 sn ses (ref 5.42) | rms 0.0844 (ref 0.0844) | 0.63 sn islem
+2130:SENTEZ Fahrettin | 5.01 sn ses (ref 5.01) | rms 0.0883 (ref 0.0883) | 0.51 sn islem
+2131:SENTEZ Emel | 5.07 sn ses (ref 5.07) | rms 0.0992 (ref 0.0992) | 0.64 sn islem
+2132:SENTEZ Faruk | 5.78 sn ses (ref 5.79) | rms 0.0829 (ref 0.0828) | 0.46 sn islem
+2133:SENTEZ Filiz_kompak | 5.09 sn ses (ref 5.09) | rms 0.0916 (ref 0.0916) | 0.59 sn islem
+2134:SENTEZ Svetlana | 3.16 sn ses (ref 3.17) | rms 0.1031 (ref 0.1030) | 0.62 sn islem
+2135:SENTEZ Dimitry | 3.25 sn ses (ref 3.25) | rms 0.0890 (ref 0.0890) | 0.45 sn islem
+2136:Test Case '-[ElnurTests.ElnurTests test2_SynthesizeAllVoices]' passed (7.240 seconds).
+2137:Test Case '-[ElnurTests.ElnurTests test3_RateChangesDuration]' started.
+2138:HIZ normal=189474 3x=62936 5x=37508
+2139:Test Case '-[ElnurTests.ElnurTests test3_RateChangesDuration]' passed (0.910 seconds).
+2140:Test Case '-[ElnurTests.ElnurTests test4_SystemSeesExtension]' started.
+2186:SISTEM SESLERI: []
+2188:Test Case '-[ElnurTests.ElnurTests test4_SystemSeesExtension]' skipped (30.886 seconds).
+2189:Test Suite 'ElnurTests' passed at 2026-12-17 20:11:34.983.
+2191:Test Suite 'LicenseTests' started at 2026-12-17 20:11:34.983.
+2192:Test Case '-[ElnurTests.LicenseTests testReminderGate]' started.
+2193:Test Case '-[ElnurTests.LicenseTests testReminderGate]' passed (0.001 seconds).
+2194:Test Case '-[ElnurTests.LicenseTests testReminderText]' started.
+2195:Test Case '-[ElnurTests.LicenseTests testReminderText]' passed (0.002 seconds).
+2196:Test Case '-[ElnurTests.LicenseTests testStatus]' started.
+2197:Test Case '-[ElnurTests.LicenseTests testStatus]' passed (0.122 seconds).
+2198:Test Suite 'LicenseTests' passed at 2026-12-17 20:11:35.111.
+2200:Test Suite 'NormalizerTests' started at 2026-12-17 20:11:35.112.
+2201:Test Case '-[ElnurTests.NormalizerTests test0_AndroidRules]' started.
+2220:Test Case '-[ElnurTests.NormalizerTests test0_AndroidRules]' passed (0.029 seconds).
+2221:Test Case '-[ElnurTests.NormalizerTests test0e_CharacterSymbolsAz]' started.
+2223:Test Case '-[ElnurTests.NormalizerTests test0e_CharacterSymbolsAz]' passed (0.011 seconds).
+2224:Test Case '-[ElnurTests.NormalizerTests test0f_SchwaKey]' started.
+2225:Test Case '-[ElnurTests.NormalizerTests test0f_SchwaKey]' passed (0.003 seconds).
+2226:Test Case '-[ElnurTests.NormalizerTests test0g_TurkishPunctuationNamesAz]' started.
+2227:Test Case '-[ElnurTests.NormalizerTests test0g_TurkishPunctuationNamesAz]' passed (0.010 seconds).
+2228:Test Case '-[ElnurTests.NormalizerTests test0h_UnicodeLetterNamesAndPitch]' started.
+2229:Test Case '-[ElnurTests.NormalizerTests test0h_UnicodeLetterNamesAndPitch]' passed (0.008 seconds).
+2230:Test Case '-[ElnurTests.NormalizerTests test0i_AndroidStyleProfile]' started.
+2233:Test Case '-[ElnurTests.NormalizerTests test0i_AndroidStyleProfile]' passed (0.011 seconds).
+2234:Test Case '-[ElnurTests.NormalizerTests test0j_MixedSampleRateProfileIsClean]' started.
+2239:Test Case '-[ElnurTests.NormalizerTests test0j_MixedSampleRateProfileIsClean]' passed (1.255 seconds).
+2240:Test Case '-[ElnurTests.NormalizerTests test0k_CapitalSchwaInText]' started.
+2241:Test Case '-[ElnurTests.NormalizerTests test0k_CapitalSchwaInText]' passed (0.006 seconds).
+2242:Test Case '-[ElnurTests.NormalizerTests test0l_ThousandsSeparators]' started.
+2243:Test Case '-[ElnurTests.NormalizerTests test0l_ThousandsSeparators]' passed (0.001 seconds).
+2244:Test Suite 'NormalizerTests' passed at 2026-12-17 20:11:36.454.
+2246:Test Suite 'TextCoverageTests' started at 2026-12-17 20:11:36.454.
+2247:Test Case '-[ElnurTests.TextCoverageTests test5_TextCoverage]' started.
+2255:Test Case '-[ElnurTests.TextCoverageTests test5_TextCoverage]' passed (39.506 seconds).
+2256:Test Suite 'TextCoverageTests' passed at 2026-12-17 20:12:15.966.
+2258:Test Suite 'ElnurTests.xctest' passed at 2026-12-17 20:12:15.968.
+2260:Test Suite 'All tests' passed at 2026-12-17 20:12:15.969.

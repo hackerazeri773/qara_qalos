@@ -1,0 +1,6 @@
+Calistirma: https://github.com/hackerazeri773/qara_qalos/actions/runs/50143478981
+Commit: 61f606d52a971bac6a1a29915e0431f3fae9b9e1
+Tarih: Thu Dec 17 20:25:12 UTC 2026
+Xcode: Xcode 26.3 Build version 17C529 
+Simulator: 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+Is durumu: success
