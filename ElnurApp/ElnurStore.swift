@@ -1,5 +1,6 @@
 import SwiftUI
 import StoreKit
+import UIKit
 import ElnurKit
 
 /// Illik abonelik (StoreKit 2). Durumu App Group'taki dosyaya yazar; VoiceOver ses eklentisi
@@ -15,11 +16,20 @@ final class ElnurStore: ObservableObject {
     @Published var message: String?
 
     private var updates: Task<Void, Never>?
+    /// Az once dogrulanmis satin alma: StoreKit'in "currentEntitlements" listesi bazen birkac
+    /// saniye gec guncellenir; bu sirada abonelik kaybolmus gibi gorunmesin.
+    private var purchasedExpiry: Date?
 
     init() {
         updates = Task { [weak self] in
             for await result in Transaction.updates {
-                if case .verified(let t) = result { await t.finish() }
+                if case .verified(let t) = result {
+                    if t.productID == ElnurLicense.productID, t.revocationDate == nil,
+                       let e = t.expirationDate, e > Date() {
+                        self?.purchasedExpiry = e
+                    }
+                    await t.finish()
+                }
                 await self?.refresh()
             }
         }
@@ -52,6 +62,10 @@ final class ElnurStore: ObservableObject {
             isActive = true
             if let e = t.expirationDate { expiry = max(expiry ?? e, e) }
         }
+        if !isActive, let e = purchasedExpiry, e > Date() {
+            isActive = true
+            expiry = e
+        }
         var renew = true
         if let statuses = try? await product?.subscription?.status {
             for s in statuses {
@@ -67,14 +81,36 @@ final class ElnurStore: ObservableObject {
     }
 
     func purchase() async {
-        guard let product, !busy else { return }
+        guard !busy else { return }
+        if product == nil { await load() }
+        guard let product else {
+            message = L("sub.unavailable")
+            return
+        }
         busy = true
         defer { busy = false }
         do {
-            switch try await product.purchase() {
+            let result: Product.PurchaseResult
+            // iPad'de (ve birden cok pencereli ortamlarda) satin alma onayi hangi pencerede
+            // gosterilecegini bilmelidir; sahne verilmeden yapilan satin alma basarisiz olabiliyor.
+            if #available(iOS 18.2, *), let scene = Self.activeScene() {
+                result = try await product.purchase(confirmIn: scene)
+            } else {
+                result = try await product.purchase()
+            }
+            switch result {
             case .success(let verification):
-                if case .verified(let t) = verification { await t.finish() }
+                switch verification {
+                case .verified(let t):
+                    await t.finish()
+                    active = true
+                    purchasedExpiry = t.expirationDate ?? Date().addingTimeInterval(3600)
+                    expires = purchasedExpiry
+                case .unverified(let t, _):
+                    await t.finish()
+                }
                 await refresh()
+                if !active { message = L("sub.verifyLater") }
             case .pending:
                 message = L("sub.pending")
             case .userCancelled:
@@ -85,6 +121,11 @@ final class ElnurStore: ObservableObject {
         } catch {
             message = String(format: L("sub.error"), error.localizedDescription)
         }
+    }
+
+    private static func activeScene() -> UIWindowScene? {
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        return scenes.first { $0.activationState == .foregroundActive } ?? scenes.first
     }
 
     func restore() async {

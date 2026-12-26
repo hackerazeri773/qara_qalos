@@ -39,7 +39,7 @@ App Store'da Azərbaycan dili yok: ana dil **Turkish**; ayrıca **English (U.S.)
 **Promotional Text:** Azerbaycanca, Türkçe ve Rusça ElnurTTS sesleri artık iPhone'da: VoiceOver ve tüm ekran okuyucularla.
 
 **Description:**
-ElnurTTS, Azerbaycanca, Türkçe ve Rusça konuşan 11 doğal sesi iPhone'unuza sistem sesi olarak ekler. Sesler VoiceOver, Seslendirilen İçerik ve metin okuyan tüm uygulamalarla çalışır.
+ElnurTTS, Azerbaycanca, Türkçe ve Rusça konuşan 11 doğal sesi iPhone'unuza sistem sesi olarak ekler. Seslerin hatırlatmasız, tam kullanımı için uygulama içinden satın alınan yıllık abonelik (ElnurTTS Yıllık) gerekir. Sesler VoiceOver, Seslendirilen İçerik ve metin okuyan tüm uygulamalarla çalışır.
 
 • Azerbaycanca: Elnur, Gulnar, Banu, Babek
 • Türkçe: Ahmet, Fahrettin, Emel, Faruk, Filiz Kompakt
@@ -63,7 +63,7 @@ Açık kaynak lisansları ve kaynak kod: https://github.com/hackerazeri773/qara_
 **Subtitle:** Natural voices for VoiceOver
 
 **Description:**
-ElnurTTS adds 11 natural Azerbaijani, Turkish and Russian voices to your iPhone as system voices. They work with VoiceOver, Spoken Content and every app that reads text aloud.
+ElnurTTS adds 11 natural Azerbaijani, Turkish and Russian voices to your iPhone as system voices. Full use of the voices without reminders requires a yearly subscription (ElnurTTS Yearly), purchased in the app. They work with VoiceOver, Spoken Content and every app that reads text aloud.
 
 • Azerbaijani: Elnur, Gulnar, Banu, Babek
 • Turkish: Ahmet, Fahrettin, Emel, Faruk, Filiz Kompakt
@@ -86,7 +86,7 @@ Open-source licenses and source code: https://github.com/hackerazeri773/qara_qal
 **Subtitle:** Голоса для VoiceOver
 
 **Description:**
-ElnurTTS добавляет в iPhone 11 естественных азербайджанских, турецких и русских голосов в качестве системных. Они работают с VoiceOver, «Проговариванием» и любыми приложениями, которые читают текст вслух.
+ElnurTTS добавляет в iPhone 11 естественных азербайджанских, турецких и русских голосов в качестве системных. Для полноценного использования голосов без напоминаний нужна годовая подписка (ElnurTTS на год), оформляемая в приложении. Они работают с VoiceOver, «Проговариванием» и любыми приложениями, которые читают текст вслух.
 
 • Азербайджанские: Elnur, Gulnar, Banu, Babek
 • Турецкие: Ahmet, Fahrettin, Emel, Faruk, Filiz Kompakt

@@ -69,3 +69,5 @@
 "sub.notFound" = "Aktiv abunəlik tapılmadı.";
 "sub.error" = "Xəta: %@";
 "sub.redeem" = "Kodu istifadə et";
+"sub.unavailable" = "Abunəlik məlumatı App Store-dan yüklənmədi. İnternet bağlantısını yoxlayıb yenidən cəhd edin.";
+"sub.verifyLater" = "Satınalma tamamlandı. Abunəlik bir neçə saniyə ərzində aktivləşəcək; aktivləşməzsə \"Satınalmaları bərpa et\" düyməsinə toxunun.";
